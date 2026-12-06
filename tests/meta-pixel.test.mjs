@@ -34,7 +34,7 @@ test("the privacy page says what the Pixel sends and how to stop it", () => {
   const html = read("../privacy/index.html");
   assert.match(html, /asks whether we may use the Meta Pixel/);
   assert.match(html, /Global Privacy Control/);
-  assert.match(html, /Updated November 17, 2026\./);
+  assert.match(html, /Updated December 6, 2026\./);
   assert.doesNotMatch(html, /The home page and FAQ on thefriendlytrader\.com set no cookies/);
 });
 

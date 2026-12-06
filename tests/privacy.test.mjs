@@ -79,3 +79,15 @@ test("the only address the policy gives is the legal one", () => {
   const addresses = [...new Set([...html.matchAll(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi)].map((m) => m[0].toLowerCase()))];
   assert.deepEqual(addresses, ["legal@thefriendlytrader.com"]);
 });
+
+test("the policy says the app asks everyone without a paying membership for an email, and what a coach sees", () => {
+  for (const fact of [
+    "Everyone who does not already have a paying Whop membership gives an email address in the app.",
+    "You cannot skip it.",
+    "Used for your account and purchases. We send news only if you tick the box.",
+    'Under the field is a box, "Email me news and offers", that starts unticked.',
+    "Your coach sees your display name, your email address,",
+    "Deleting your account erases the addresses kept with it.",
+  ]) assert.ok(text.includes(fact), fact);
+  assert.doesNotMatch(text, /which you can leave blank|You can leave it blank, and nothing depends on it|not your email address\.|Your coach does not see it\./);
+});
