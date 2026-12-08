@@ -141,7 +141,8 @@ test("a coach's page sends a class link, with its start time, to the website's b
   // The class page reads the class; when it cannot (offline here), the coach's card stays, shown, with its book button on the class.
   const offline = await openPage("coach-page.mjs", `?class=${CLASS}&at=${AT_NOW}`);
   assert.equal(offline.hidden, false);
-  assert.equal(offline.went, null);
+  assert.equal(offline.went, `${base}?class=${CLASS}&at=${AT_NOW}`, "a class that cannot be read goes on to its booking");
+  assert.equal((await openPage("coach-page.mjs", "")).went, null, "a plain coach link stays on the card");
 });
 
 test("the invitation link's card carries the class and its start time the same way", async () => {

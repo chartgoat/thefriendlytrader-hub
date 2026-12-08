@@ -13,5 +13,7 @@ if (card && classId) {
   // shows that class, not the coach's card (class-page.mjs). The card stays when the class cannot be read, or for a plain coach link.
   card.hidden = true; // no flash of the coach's card while the class is read
   const shown = await showClass({ main: document.querySelector("main"), card, id, classId, at: at ? Number(at) : null });
-  if (!shown) { card.hidden = false; refreshCard(card, id); }
+  // The class could not be read here (a read that failed says nothing about the class): the booking itself, which reads it
+  // again with the buyer's own session, is where the link goes, as it did before this page; the card stays if even that cannot move.
+  if (!shown) { card.hidden = false; refreshCard(card, id); location.replace(bookingURL(id, classId, at)); }
 } else if (card) refreshCard(card, id);
