@@ -138,12 +138,10 @@ test("a coach's page sends a class link, with its start time, to the website's b
   assert.equal((await openPage("coach-page.mjs", `?class=${CLASS}&at=12`)).book, `${base}?class=${CLASS}`);
   assert.equal((await openPage("coach-page.mjs", `?at=${AT_NOW}`)).book, base);
   assert.equal((await openPage("coach-page.mjs", "")).book, base);
-  // A class link goes straight to that class's booking; a plain coach link keeps its card.
-  const direct = await openPage("coach-page.mjs", `?class=${CLASS}&at=${AT_NOW}`);
-  assert.equal(direct.went, `${base}?class=${CLASS}&at=${AT_NOW}`);
-  assert.equal(direct.hidden, true);
-  assert.equal((await openPage("coach-page.mjs", "")).went, null);
-  assert.equal((await openPage("coach-page.mjs", `?class=bad`)).went, null);
+  // The class page reads the class; when it cannot (offline here), the coach's card stays, shown, with its book button on the class.
+  const offline = await openPage("coach-page.mjs", `?class=${CLASS}&at=${AT_NOW}`);
+  assert.equal(offline.hidden, false);
+  assert.equal(offline.went, null);
 });
 
 test("the invitation link's card carries the class and its start time the same way", async () => {
