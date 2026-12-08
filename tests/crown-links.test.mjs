@@ -104,10 +104,10 @@ test("a class's start time rides along only with a real class", () => {
 // a network that answers coaches.json from the repository and nothing else (the live catalog stays unreachable).
 let run = 0;
 async function openPage(script, search, { inviter = null } = {}) {
-  const book = { href: "https://app.thefriendlytrader.com/coaching/coach/tom" }, seen = { html: null, classes: [] };
-  const card = { dataset: { coach: "tom" }, querySelector: (sel) => (sel === ".cc-book" ? book : null) };
+  const book = { href: "https://app.thefriendlytrader.com/coaching/coach/tom" }, seen = { html: null, classes: [], went: null };
+  const card = { hidden: false, dataset: { coach: "tom" }, querySelector: (sel) => (sel === ".cc-book" ? book : null) };
   const saved = { document: globalThis.document, location: globalThis.location, fetch: globalThis.fetch };
-  globalThis.location = { href: "https://thefriendlytrader.com" + (inviter ? "/app/" : "/app/tom/") + search, search };
+  globalThis.location = { href: "https://thefriendlytrader.com" + (inviter ? "/app/" : "/app/tom/") + search, search, replace: (u) => { seen.went = u; } };
   globalThis.fetch = async (url) => {
     if (url === "/app/coaches.json") return { ok: true, json: async () => JSON.parse(read("app/coaches.json")) };
     throw new Error("offline");
@@ -128,7 +128,7 @@ async function openPage(script, search, { inviter = null } = {}) {
   } finally {
     Object.assign(globalThis, saved);
   }
-  return { book: book.href, card: seen.html };
+  return { book: book.href, card: seen.html, went: seen.went, hidden: card.hidden };
 }
 
 test("a coach's page sends a class link, with its start time, to the website's booking", async () => {
@@ -138,6 +138,12 @@ test("a coach's page sends a class link, with its start time, to the website's b
   assert.equal((await openPage("coach-page.mjs", `?class=${CLASS}&at=12`)).book, `${base}?class=${CLASS}`);
   assert.equal((await openPage("coach-page.mjs", `?at=${AT_NOW}`)).book, base);
   assert.equal((await openPage("coach-page.mjs", "")).book, base);
+  // A class link goes straight to that class's booking; a plain coach link keeps its card.
+  const direct = await openPage("coach-page.mjs", `?class=${CLASS}&at=${AT_NOW}`);
+  assert.equal(direct.went, `${base}?class=${CLASS}&at=${AT_NOW}`);
+  assert.equal(direct.hidden, true);
+  assert.equal((await openPage("coach-page.mjs", "")).went, null);
+  assert.equal((await openPage("coach-page.mjs", `?class=bad`)).went, null);
 });
 
 test("the invitation link's card carries the class and its start time the same way", async () => {
