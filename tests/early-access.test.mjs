@@ -134,3 +134,11 @@ test("an unsubscribe link needs both of its parts", () => {
   assert.deepEqual(unsubscribeParts("?i=0f3c2a9e-1b7d-4c55-9e21-7a1c2d3e4f50&t=AbC_def-1234567890xyz"), { id: "0f3c2a9e-1b7d-4c55-9e21-7a1c2d3e4f50", token: "AbC_def-1234567890xyz" });
   for (const bad of ["", "?i=12", "?t=AbC_def-1234567890xyz", "?i=12&t=short", "?i=a b&t=AbC_def-1234567890xyz", "?i=12&t=has.dots.in.it.1234567890"]) assert.equal(unsubscribeParts(bad), null, bad);
 });
+
+test("watchlist setup and the local-only fields agree in the visible FAQ and search results", () => {
+  const faq = read("../faq/index.html");
+  const data = JSON.parse(faq.split('<script type="application/ld+json">')[1].split("</script>")[0]);
+  const item = data.mainEntity.find(q => q.name === "How do I sync my watchlists?");
+  assert.ok(faq.includes('<div class="qa" id="watchlist-sync"><h3>' + item.name + '</h3><p>' + item.acceptedAnswer.text + '</p>'));
+  assert.match(item.acceptedAnswer.text,/same Whop account.*Watchlist settings.*turn on sync.*Position sizes, balances and settings stay on each device/);
+});
