@@ -1,4 +1,4 @@
-/* The public page: the garden with the early access box, then the app's screens. It scrolls like any page. */
+/* The public page: the garden, membership and app links, then optional email updates. It scrolls like any page. */
 @font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
 :root{--g-ink:#123527;--g-paint:#0A3F2C;--g-wall:#D8D4CA;--g-body:#3E4D42;--g-moon:#F4EFE6;
@@ -11,20 +11,18 @@ body{overflow-x:clip}
 .g-hero :focus-visible,.g-inside :focus-visible,.site-header :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
 
 /* top bar: part of the first screen, it scrolls away with it */
-.site-header{position:absolute;inset:0 0 auto;z-index:3;max-width:none;margin:0;justify-content:space-between;gap:14px;color:var(--g-moon);font-family:var(--g-sans);
+.site-header{position:relative;z-index:3;max-width:none;margin:0;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--g-moon);color:var(--g-ink);font-family:var(--g-sans);
   padding:max(14px,env(safe-area-inset-top,0px)) max(clamp(16px,3.4vw,48px),env(safe-area-inset-right,0px)) 14px max(clamp(16px,3.4vw,48px),env(safe-area-inset-left,0px))}
 .site-header a{text-decoration:none}
 .site-header .brand{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-family:var(--g-serif);font-weight:400;font-size:clamp(20px,1.8vw,30px);letter-spacing:-.015em;white-space:nowrap}
 .site-header .brand img{width:clamp(34px,2vw,42px);height:clamp(34px,2vw,42px);border-radius:26%}
-/* The name sits over the tree's leaves on a phone: a pale halo keeps it readable there. */
-.site-header .brand span{text-shadow:0 0 3px #f2ede3,0 0 8px #f2ede3,0 0 14px #f2ede3}
 .g-bar-open{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:clamp(16px,.95vw,19px);font-weight:600;white-space:nowrap;text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1.5px!important}
 
 /* buttons */
 .g-btn{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(54px,3.4vw,76px);padding:0 clamp(26px,2.3vw,46px);border:0;border-radius:999px;font-family:var(--g-sans);font-size:clamp(17px,1.15vw,23px);font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s ease}
 .g-primary{background:var(--g-ink);color:#fff}.g-primary:hover{background:#0A2A1D}
 .g-plain{background:#fffffff2;color:var(--g-ink)}.g-plain:hover{background:#fff}
-/* The second button on the first screen: an outline, so the App Store button stays the one dark thing to press. */
+/* Membership has the solid button. The outlined control opens both stores. */
 .g-line{background:#ffffff66;color:var(--g-ink);box-shadow:inset 0 0 0 2px var(--g-ink)}.g-line:hover{background:#ffffffcc}
 
 /* the working preview waits off stage */
@@ -37,28 +35,39 @@ body:not(.preview-open) .g-preview{display:none}
 .preview-next .button:hover{background:#0A2A1D}
 
 /* The first screen: the garden film, framed so Pip stands just above the words. */
-.g-hero{--h:max(100svh,500px);--h1:clamp(44px,min(5.8vw,11.2svh),170px);
-  /* The App Store button's row: the button, the gap above it and the gap under it, less the gap the line under the
-     headline had before the button came between them. The words' height below counts it, so Pip keeps his distance. */
-  --line-gap:clamp(6px,1.2svh,14px);--store-btn:clamp(54px,3.4vw,76px);--store-gap:clamp(14px,2.4svh,26px);--store-after:var(--store-gap);
-  --store:calc(var(--store-btn) + var(--store-gap) + var(--store-after) - var(--line-gap));
-  --words:calc(var(--h1)*1.1 + clamp(224px,8vw + 124px,344px) + var(--store));
+/* Give the consent choice its own space so it never covers Open web app. */
+body:has(.g-ask:not([hidden])){--notice:60px}
+@media (max-width:610px){body:has(.g-ask:not([hidden])){--notice:111px}}
+.g-hero{--h:max(calc(100svh - 72px - var(--notice,0px)),490px);--h1:clamp(42px,min(5.25vw,10svh),94px);
+  --line-gap:clamp(10px,1.6svh,16px);--words:calc(var(--h1)*1.1 + clamp(168px,10vw + 48px,270px));
   /* The film only has so much below Pip: on short screens it grows, so it still reaches the bottom with Pip above the words. */
-  --film:max(100vw,calc(var(--h)*1.3),calc(var(--words)/.335));--pip-y:calc(var(--h) - var(--words) - var(--film)*.088);
-  position:relative;height:var(--h);overflow:hidden;isolation:isolate;background:#CFC2AE;color:var(--g-ink);font-family:var(--g-sans)}
+  --film:max(100vw,calc(var(--h)*1.4),calc(var(--words)/.335));--pip-y:calc(var(--h) - var(--words) - var(--film)*.088);
+  position:relative;min-height:var(--h);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#CFC2AE;color:var(--g-ink);font-family:var(--g-sans)}
 .g-hero-film{position:absolute;z-index:-2;width:var(--film);height:var(--film);left:clamp(calc(100vw - var(--film)),calc(50vw - var(--film)*.465),0px);top:clamp(calc(var(--h) - var(--film)),calc(var(--pip-y) - var(--film)*.577),0px)}
 .g-hero-film img,.g-hero-film video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
-.g-hero::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:clamp(90px,16svh,150px);background:linear-gradient(#17261ca6,#17261c00);pointer-events:none}
 /* The stone fades into the wall below, so the page runs on without a seam. */
-.g-hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:var(--wash,16%);background:linear-gradient(#D8D4CA00,var(--g-wall))}
-.g-hero-copy{position:absolute;left:var(--g-gutter);right:var(--g-gutter);bottom:max(clamp(22px,5svh,54px),env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-start}
+.g-hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:var(--wash,45%);background:linear-gradient(#D8D4CA00,var(--g-wall) 96%)}
+.g-hero-copy{padding:200px var(--g-gutter) max(clamp(32px,6svh,66px),env(safe-area-inset-bottom,0px));width:100%;display:flex;flex-direction:column;align-items:flex-start}
 .g-hero h1{margin:0;font-family:var(--g-serif);font-weight:400;font-size:var(--h1);line-height:1.04;letter-spacing:-.022em;color:var(--g-paint);text-wrap:balance}
-.g-store{min-height:var(--store-btn);margin-top:var(--store-gap)}
-.g-hero-line{margin:var(--line-gap) 0 0;max-width:48em;text-wrap:balance;font-size:clamp(18px,1.55vw,40px);line-height:1.34;font-weight:600;letter-spacing:-.008em}
-.g-store + .g-hero-line{margin-top:var(--store-after)}
+
+.g-hero-line{margin:var(--line-gap) 0 0;max-width:37em;text-wrap:balance;font-size:clamp(18px,1.5vw,26px);line-height:1.34;font-weight:600;letter-spacing:-.008em}
+
 .g-hero-acts{display:flex;flex-wrap:wrap;align-self:stretch;gap:12px;margin-top:clamp(14px,2.4svh,26px)}
 .g-hero-soon{margin:clamp(10px,1.4svh,16px) 0 0;font-size:clamp(14px,.95vw,18px);font-weight:600}
-/* The early access box: the email field sits in the row with the two buttons. */
+/* Both platform links are ordinary links, even with scripts disabled. */
+.g-download{position:relative}
+.g-download summary{width:100%;gap:10px;list-style:none}
+.g-download summary::-webkit-details-marker{display:none}
+.g-download[open] svg{transform:rotate(180deg)}
+.g-download nav{position:absolute;bottom:calc(100% + 10px);right:0;width:min(244px,100vw - 44px);display:grid;margin:0;padding:6px;background:var(--g-moon);border-radius:16px;box-shadow:0 8px 36px #14261540}
+.g-download a{display:flex;justify-content:space-between;gap:6px;padding:16px 12px;color:var(--g-ink);text-decoration:none;font-size:16px;border-radius:10px}
+.g-download a:hover,.g-download a:focus-visible{background:#dde7d9}
+.g-hero .g-primary:focus-visible{outline-color:var(--g-ink)}
+.g-updates{margin:0 var(--g-gutter)}
+.g-update-title{font:400 clamp(24px,2.2vw,36px)/1.2 var(--g-serif);margin:0}
+.g-updates nav{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+::selection{color:var(--g-moon);background:var(--g-paint)}
+.g-early-email{caret-color:var(--g-paint)}
 .g-early{display:contents}
 .g-early[hidden]{display:none}
 .g-early-done [data-site="early-access"]{display:none}
@@ -87,14 +96,11 @@ body:not(.preview-open) .g-preview{display:none}
 /* Phones and tall windows: Pip on top, the words below, two lines for the headline. */
 @media (max-width:800px),(max-aspect-ratio:1/1){
   :root{--g-gutter:max(20px,env(safe-area-inset-left,0px))}
-  .site-header{color:var(--g-ink)}
-  .g-hero::before{display:none}
-  .g-hero::after{background:linear-gradient(#D8D4CA00,#D8D4CAd9 46%,var(--g-wall))}
-  /* The email box and its button share one row here, so the App Store button's row costs the picture almost nothing:
-     every pixel the words grow makes the film three pixels taller and lifts Pip toward the top edge. */
-  .g-hero{--wash:52%;--h1:clamp(36px,min(13vw,7.4svh),110px);--store-btn:52px;--store-gap:14px;--store-after:12px;--words:calc(var(--h1)*2.2 + clamp(252px,10vw + 190px,320px) + var(--store));--film:max(100vw,calc(var(--h)*1.2),calc(var(--words)/.335))}
-  .g-hero-copy{bottom:max(16px,env(safe-area-inset-bottom,0px))}
-  .g-store{align-self:stretch;padding:0 12px;font-size:17px}
+  .g-hero::after{background:linear-gradient(#D8D4CA00,#D8D4CAe0 50%,var(--g-wall))}
+  .g-hero{--wash:43%;--h1:clamp(36px,min(12.4vw,7svh),82px);--words:calc(var(--h1)*2.2 + clamp(186px,8vw + 156px,232px));--film:max(100vw,calc(var(--h)*1.43),calc(var(--words)/.335))}
+  .g-hero-copy{padding-bottom:max(30px,env(safe-area-inset-bottom,0px))}
+  .g-hero .g-primary,.g-download{width:calc(50% - 4px)}
+  .g-hero .g-hero-acts{max-width:425px}
   .g-hero-line{font-size:clamp(17px,2.6vw,26px)}
   .g-hero-acts{flex-wrap:nowrap;align-self:stretch;gap:8px;margin-top:14px}
   .g-early-email{flex:1 1 0;max-width:none;min-height:52px;padding:0 18px;font-size:17px}
@@ -103,9 +109,8 @@ body:not(.preview-open) .g-preview{display:none}
 }
 /* Tablets held upright keep the buttons at their natural size. */
 @media (min-width:600px) and (max-width:800px),(min-width:600px) and (max-aspect-ratio:1/1){
-  .g-hero{--store-btn:58px}
-  .g-store{align-self:flex-start;padding:0 30px;font-size:18px}
-  .g-hero-acts{flex-wrap:wrap;align-self:stretch;gap:12px}
+
+  .g-updates .g-hero-acts{flex-wrap:wrap;gap:12px}
   .g-early-email{flex:1 1 280px;max-width:420px;min-height:58px;font-size:18px}
   .g-hero-acts .g-btn{flex:0 0 auto;min-height:58px;padding:0 30px;font-size:18px}
   .g-hero-soon{align-self:flex-start;font-size:15px}
@@ -132,8 +137,32 @@ body:not(.preview-open) .g-preview{display:none}
   .g-bar-open{font-size:15px}
 }
 @media (max-width:360px){
+  .site-header{gap:6px;padding-inline:12px}
+  .site-header .brand{font-size:16px;gap:6px}
+  .g-bar-open{font-size:14px}
   .g-early-email{padding:0 14px}
   .g-hero-acts .g-btn{padding:0 10px;font-size:15px}
+}
+/* Leave room below Pip when the line above the actions wraps. */
+@media (max-width:370px){
+  .g-hero{--words:calc(var(--h1)*2.2 + 198px)}
+}
+@media (max-width:599px) and (max-height:660px){
+  .g-hero{--h:max(380px,calc(100svh - 72px - var(--notice,0px)));--h1:34px;--words:219px}
+  .g-hero-line{font-size:16px;max-width:22em}
+  .g-hero-copy{padding-block:158px 18px}
+  .g-hero-acts .g-btn{min-height:46px}
+}
+/* In landscape the original film sits alongside the words. */
+@media (min-width:600px) and (max-height:520px) and (orientation:landscape){
+  .g-hero{--h:max(244px,calc(100svh - 72px - var(--notice,0px)));--h1:clamp(30px,4vw,44px);align-items:center}
+  .g-hero::after{height:100%;background:linear-gradient(90deg,var(--g-wall) 0 52%,#d8d4ca00 64%)}
+  .g-hero-film{width:max(62vw,calc(var(--h)*1.5));height:auto;aspect-ratio:1;left:76%;top:50%;transform:translate(-46.5%,-57.7%)}
+  .g-hero-copy{padding:16px 0 16px 4vw;width:54%}
+  .g-hero-line{font-size:16px}
+  .g-hero-acts{gap:8px;margin-top:14px;flex-wrap:nowrap}
+  .g-hero .g-btn{min-height:46px;padding:0 12px;font-size:15px}
+  .g-hero .g-primary,.g-hero .g-download{width:calc(50% - 4px)}
 }
 /* Browsers from before small viewport units. */
 @supports not (height:1svh){
@@ -143,7 +172,7 @@ body:not(.preview-open) .g-preview{display:none}
 @media (prefers-reduced-motion:reduce){.g-btn,.g-shot-phone{transition:none}.g-shot:hover .g-shot-phone{transform:none}}
 
 /* The ad choice: one quiet line across the top of the first screen. It scrolls away with it and goes once answered. */
-.g-ask{position:absolute;inset:0 0 auto;z-index:6;display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;
+.g-ask{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;
   padding:max(8px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));
   background:#F4EFE6f7;color:var(--g-ink);font-family:var(--g-sans);font-size:15px;line-height:1.35;box-shadow:0 1px 0 #1235271f}
 .g-ask[hidden]{display:none}
@@ -155,3 +184,6 @@ body:not(.preview-open) .g-preview{display:none}
 .g-ask-yes{background:var(--g-ink);color:#fff}
 .g-ask :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .preview-open .g-ask{display:none}
+
+.g-invited nav{left:0;right:auto}
+.g-hero .g-invited summary{width:100%}

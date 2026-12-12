@@ -8,58 +8,61 @@ const read = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
 const home = read("../index.html");
 const heroAt = home.indexOf('class="g-hero"');
 const hero = home.slice(heroAt, home.indexOf("</section>", heroAt));
-const note = hero.match(/<p class="g-hero-soon" id="early-note"[^>]*>([^<]+)<\/p>/)[1];
+const note = home.match(/<p class="g-hero-soon" id="early-note"[^>]*>([^<]+)<\/p>/)[1];
 
-test("the first screen has the early access line, one email box and the demo", () => {
-  assert.match(hero, /<p class="g-hero-line">Get early access and a private live stream with Josh\.<\/p>/);
-  assert.doesNotMatch(hero, /November 22/, "the first screen names no launch date");
-  assert.match(hero, /<form class="g-early" id="early-access" novalidate>/);
-  assert.equal((hero.match(/type="email"/g) || []).length, 1);
-  assert.match(hero, /<label class="g-early-label" for="early-email">/, "the box has a name for screen readers");
-  assert.match(hero, /<button class="g-btn g-line" type="submit">Get early access<\/button>/);
-  assert.match(hero, /<button class="g-btn g-plain" type="button" data-site="explore">Try the app<\/button>/);
-  assert.match(home, /<script type="module" src="assets\/early-access\/form\.mjs"><\/script>/);
+const google = "https://play.google.com/store/apps/details?id=com.thefriendlytrader.app";
+const web = "https://app.thefriendlytrader.com/";
+const plans = "https://www.stockswithjosh.com/#plans";
+const live = home.replace(/<!--[\s\S]*?-->/g, "");
+
+test("optional updates are separate from joining and downloading", () => {
+  assert.doesNotMatch(hero, /<form|type="email"/);
+  assert.ok(live.indexOf('id="early-access"') > live.indexOf('class="g-download"'));
+  assert.match(live, /<form class="g-early" id="early-access" novalidate>/);
+  assert.equal((live.match(/type="email"/g) || []).length, 1);
+  assert.match(live, /<label class="g-early-label" for="early-email">/);
+  assert.ok(live.includes('<button class="g-btn g-line" type="submit">Subscribe</button>'));
+  assert.ok(live.includes('<script type="module" src="assets/early-access/form.mjs"></script>'));
 });
 
-// Owner, November 25 2026: "we are going live with the app today so now there needs to be a direct download link to
-// download the app". The email box stays: that day it still took sign-ups and its launch email had not gone out.
-test("the first screen's one dark button downloads the app, and the email box sits under it", () => {
-  assert.match(APP_STORE, /^https:\/\/apps\.apple\.com\/us\/app\/[a-z-]+\/id6802470823$/);
-  const shown = hero.replace(/<!--[\s\S]*?-->/g, "");
-  assert.ok(shown.includes(`<a class="g-btn g-primary g-store" href="${APP_STORE}">Download on the App Store</a>`), "the same address as the coach pages");
-  assert.equal((shown.match(/\bg-primary\b/g) || []).length, 1, "one dark button");
-  assert.ok(shown.indexOf('class="g-btn g-primary g-store"') < shown.indexOf('<form class="g-early"'), "the download comes first");
-  assert.ok(shown.indexOf("</h1>") < shown.indexOf('class="g-btn g-primary g-store"'), "under the headline");
-  const head = home.slice(0, home.indexOf("</head>"));
-  assert.match(head, /<meta name="description" content="Download Friendly Trader on the App Store\." \/>/);
-  assert.match(head, /<meta property="og:description" content="Download on the App Store\. /);
-  // The button's row is counted in the height kept for the words, at desktop and at phone sizes, so the picture's
-  // framing (Pip above the headline) is what it was before the button.
-  const css = read("../assets/app-preview/page.css");
-  assert.equal((css.match(/--words:calc\([^;]*\+ var\(--store\)\)/g) || []).length, 2);
+test("visitors can compare plans without choosing a tier or submitting an email", () => {
+  assert.ok(hero.includes('class="g-btn g-primary" href="' + plans + '"'));
+  assert.equal(hero.split(plans).length, 2);
+  assert.doesNotMatch(live, /whop\.com\/checkout|plan_|\$[0-9]/);
+  assert.ok(live.includes('href="' + web + '">Open web app</a>'));
 });
 
-test("the FAQ's iPhone answer and its closing button go to the App Store", () => {
-  const faq = read("../faq/index.html");
-  assert.ok(faq.includes(`<h3>Is there an iPhone app?</h3><p>Yes. <a href="${APP_STORE}">Download it on the App Store</a>.</p>`));
-  assert.ok(faq.includes(`<a class="button" href="${APP_STORE}">Download on the App Store</a>`));
-  assert.doesNotMatch(faq, /early access/i);
+test("both verified store listings open from one native disclosure", () => {
+  assert.ok(APP_STORE.endsWith("/id6802470823"));
+  const menu = hero.split('<details class="g-download">')[1].split("</details>")[0];
+  assert.match(menu, /<summary [^>]*>Get the app/);
+  for (const address of [APP_STORE, google]) {
+    assert.equal(live.split(address).length, 2);
+    assert.ok(menu.includes('href="' + address + '"'));
+  }
 });
 
-test("the home page's search and share words and the FAQ name no launch date", () => {
-  const head = home.slice(0, home.indexOf("</head>"));
-  assert.doesNotMatch(head, /November 22/);
-  assert.doesNotMatch(read("../faq/index.html"), /November 22/);
+test("the FAQ routes all devices through the same choices", () => {
+  const faq = read("../faq/index.html").replace(/<!--[\s\S]*?-->/g, "");
+  for (const address of [APP_STORE, google, web, plans]) assert.ok(faq.includes('href="' + address + '"'));
+  assert.doesNotMatch(faq, /whop\.com\/checkout|plan_|early access|launch day/i);
 });
 
-test("the words under the box say what the address is for, and the privacy page quotes them exactly", () => {
+test("search, sharing and the visible homepage describe the released product", () => {
+  const head = live.slice(0, live.indexOf("</head>"));
+  assert.match(head, /name="description" content="[^"]*iPhone[^"]*Android[^"]*web app/);
+  assert.match(head, /property="og:description" content="[^"]*iPhone[^"]*Android/);
+  assert.doesNotMatch(hero + head, /November 22|early access|launch day/i);
+});
+
+test("the words under the box match the notice verbatim", () => {
   assert.equal(note, "We'll email your links on launch day, plus news and offers now and then. Unsubscribe anytime.");
-  assert.ok(note.length <= 300, "the server stores at most 300 characters of consent wording");
+  assert.ok(note.length <= 300);
   const privacy = read("../privacy/index.html");
-  assert.ok(privacy.includes(`"${note}"`));
+  assert.ok(privacy.includes('"' + note + '"'));
   assert.ok(privacy.includes('<h3 id="early-access">The early access list</h3>'));
   assert.match(privacy, /Every email to this list has an unsubscribe link/);
-  assert.match(privacy, /whether you sign up for early access \(not your address\)/);
+  assert.ok(privacy.includes("whether you sign up for early access (not your address)"));
 });
 
 test("both pages may reach our own sign-up server and nothing else new", () => {

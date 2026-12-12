@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="description" content="Download Friendly Trader on the App Store." />
+    <meta name="description" content="Get Friendly Trader on iPhone or Android, open the web app or compare Stocks With Josh memberships." />
     <meta name="theme-color" content="#CFC8BA" />
     <meta property="og:title" content="Friendly Trader. The friendly trading app." />
-    <meta property="og:description" content="Download on the App Store. Sign up for early access and a private live stream with Josh." />
+    <meta property="og:description" content="Get Friendly Trader on iPhone or Android, open the web app or compare Stocks With Josh memberships." />
     <meta property="og:image" content="https://thefriendlytrader.com/assets/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -26,9 +26,9 @@
     <link rel="stylesheet" href="assets/app-preview/native.css" />
     <link rel="stylesheet" href="assets/app-preview/home.css" />
     <!-- The number changes whenever this page and its styles change together, so a browser never pairs the new page with the styles it kept from before. -->
-    <link rel="stylesheet" href="assets/app-preview/page.css?v=20261125" />
+    <link rel="stylesheet" href="assets/app-preview/page.css?v=20261211" />
     <noscript><style>
-      [data-site]:not(.g-shot),[data-open]:not(.g-shot),.g-inside h2,.g-early,#early-note{display:none}
+      [data-site]:not(.g-shot),[data-open]:not(.g-shot),.g-inside h2,.g-updates{display:none}
       .g-shot{cursor:default}
     </style></noscript>
     <title>Friendly Trader | The friendly trading app</title>
@@ -45,7 +45,7 @@
     </aside>
     <header class="site-header">
       <a class="brand" href="#main" aria-label="Friendly Trader home"><img src="assets/app-preview/app-icon.png" alt="" width="34" height="34" /><span>Friendly Trader</span></a>
-      <!-- Hidden for now (November 19): <a class="g-bar-open" href="https://app.thefriendlytrader.com/">Open web app</a> -->
+      <a class="g-bar-open" href="https://app.thefriendlytrader.com/">Open web app</a>
     </header>
     <main id="main">
       <!-- The working app preview. It stays out of sight until someone asks to try the app. -->
@@ -74,23 +74,21 @@
         </div>
         <div class="g-hero-copy">
           <h1 id="hero-title">The friendly trading&nbsp;app.</h1>
-          <!-- The app is on the App Store (November 25): the one dark button on the first screen. The same address as app/coach-card.mjs. -->
-          <a class="g-btn g-primary g-store" href="https://apps.apple.com/us/app/friendly-trader-learn-trading/id6802470823">Download on the App Store</a>
-          <p class="g-hero-line">Get early access and a private live stream with Josh.</p>
+          <p class="g-hero-line">Check earnings and plan your exit for free on iPhone, Android or the web.</p>
           <div class="g-hero-acts">
-            <form class="g-early" id="early-access" novalidate>
-              <label class="g-early-label" for="early-email">Your email address</label>
-              <input class="g-early-email" id="early-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Your email" aria-describedby="early-note" required />
-              <input class="g-early-trap" name="alt_contact" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
-              <button class="g-btn g-line" type="submit">Get early access</button>
-            </form>
-            <!-- Hidden for now (November 19): <button class="g-btn g-plain" type="button" data-site="explore">Try the app</button> -->
+            <a class="g-btn g-primary" href="https://www.stockswithjosh.com/#plans" aria-label="See plans at Stocks With Josh">See plans</a>
+            <details class="g-download">
+              <summary class="g-btn g-line">Get the app<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <nav aria-label="Download Friendly Trader">
+                <a href="https://apps.apple.com/us/app/friendly-trader-learn-trading/id6802470823"><strong>iPhone</strong> App Store</a>
+                <a href="https://play.google.com/store/apps/details?id=com.thefriendlytrader.app"><strong>Android</strong> Google Play</a>
+              </nav>
+            </details>
           </div>
-          <p class="g-hero-soon" id="early-note" role="status" aria-live="polite">We'll email your links on launch day, plus news and offers now and then. Unsubscribe anytime.</p>
         </div>
       </section>
 
-      <section class="g-inside" id="inside" aria-labelledby="inside-title">
+      <section class="g-inside" id="inside" aria-label="Updates and help">
         <!-- Hidden for now (November 19): the heading and the four phones. Delete this line and the closing comment line under the list to bring them back.
         <h2 id="inside-title">Tap any screen to try it.</h2>
         <ul class="g-shots">
@@ -100,6 +98,18 @@
           <li><button class="g-shot" data-open="assistant"><span class="g-shot-line">Ask Pip when<br />you're stuck.</span><span class="g-shot-phone"><img src="assets/home/pip.jpg" alt="Pip answering a question about the screen" width="1000" height="2172" loading="lazy" decoding="async" /></span></button></li>
         </ul>
         -->
+        <div class="g-updates">
+          <p class="g-update-title">Friendly Trader emails</p>
+          <div class="g-hero-acts">
+            <form class="g-early" id="early-access" novalidate>
+              <label class="g-early-label" for="early-email">Your email address</label>
+              <input class="g-early-email" id="early-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Your email" aria-describedby="early-note" required />
+              <input class="g-early-trap" name="alt_contact" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button class="g-btn g-line" type="submit">Subscribe</button>
+            </form>
+          </div>
+          <p class="g-hero-soon" id="early-note" role="status" aria-live="polite">We'll email your links on launch day, plus news and offers now and then. Unsubscribe anytime.</p>
+        </div>
         <footer class="g-foot">
           <nav aria-label="More from Friendly Trader">
             <a href="/faq/">Help &amp; FAQ</a>
@@ -110,9 +120,9 @@
         </footer>
       </section>
     </main>
-    <noscript><p class="noscript">Enable JavaScript to sign up for early access and to try the app preview. All links on this page work without it.</p></noscript>
+    <noscript><p class="noscript">Enable JavaScript to subscribe to updates. All links on this page work without it.</p></noscript>
     <script src="assets/consent.js" defer></script>
-    <script src="assets/app-preview/page.js" defer></script>
+    <script src="assets/app-preview/page.js?v=20261211" defer></script>
     <script type="module" src="assets/early-access/form.mjs"></script>
     <script type="module" src="assets/app-preview/app.js"></script>
   </body>
