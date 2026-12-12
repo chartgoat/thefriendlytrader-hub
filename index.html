@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="description" content="Get Friendly Trader on iPhone or Android, open the web app or compare Stocks With Josh memberships." />
-    <meta name="theme-color" content="#CFC8BA" />
-    <meta property="og:title" content="Friendly Trader. The friendly trading app." />
+    <meta name="theme-color" content="#F8F5ED" />
+    <meta property="og:title" content="Download Friendly Trader for iPhone or Android" />
     <meta property="og:description" content="Get Friendly Trader on iPhone or Android, open the web app or compare Stocks With Josh memberships." />
     <meta property="og:image" content="https://thefriendlytrader.com/assets/og.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -26,12 +26,12 @@
     <link rel="stylesheet" href="assets/app-preview/native.css" />
     <link rel="stylesheet" href="assets/app-preview/home.css" />
     <!-- The number changes whenever this page and its styles change together, so a browser never pairs the new page with the styles it kept from before. -->
-    <link rel="stylesheet" href="assets/app-preview/page.css?v=20261211" />
+    <link rel="stylesheet" href="assets/app-preview/page.css?v=20261212" />
     <noscript><style>
       [data-site]:not(.g-shot),[data-open]:not(.g-shot),.g-inside h2,.g-updates{display:none}
       .g-shot{cursor:default}
     </style></noscript>
-    <title>Friendly Trader | The friendly trading app</title>
+    <title>Download Friendly Trader | iPhone, Android &amp; Web</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +45,10 @@
     </aside>
     <header class="site-header">
       <a class="brand" href="#main" aria-label="Friendly Trader home"><img src="assets/app-preview/app-icon.png" alt="" width="34" height="34" /><span>Friendly Trader</span></a>
-      <a class="g-bar-open" href="https://app.thefriendlytrader.com/">Open web app</a>
+      <nav class="g-links" aria-label="Membership and web app">
+        <a class="g-primary" href="https://www.stockswithjosh.com/#plans">See plans</a>
+        <a class="g-bar-open" href="https://app.thefriendlytrader.com/">Open web app</a>
+      </nav>
     </header>
     <main id="main">
       <!-- The working app preview. It stays out of sight until someone asks to try the app. -->
@@ -71,20 +74,21 @@
         <div class="g-hero-film" aria-hidden="true">
           <img src="assets/home/garden.jpg" alt="" />
           <video id="g-loop" muted loop playsinline preload="auto" poster="assets/home/garden.jpg"></video>
+          <div class="g-device"><img src="assets/home/home.jpg" width="1320" height="2868" alt="" /></div>
         </div>
         <div class="g-hero-copy">
-          <h1 id="hero-title">The friendly trading&nbsp;app.</h1>
-          <p class="g-hero-line">Check earnings and plan your exit for free on iPhone, Android or the web.</p>
-          <div class="g-hero-acts">
-            <a class="g-btn g-primary" href="https://www.stockswithjosh.com/#plans" aria-label="See plans at Stocks With Josh">See plans</a>
-            <details class="g-download">
-              <summary class="g-btn g-line">Get the app<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-              <nav aria-label="Download Friendly Trader">
-                <a href="https://apps.apple.com/us/app/friendly-trader-learn-trading/id6802470823"><strong>iPhone</strong> App Store</a>
-                <a href="https://play.google.com/store/apps/details?id=com.thefriendlytrader.app"><strong>Android</strong> Google Play</a>
-              </nav>
-            </details>
-          </div>
+          <h1 id="hero-title">Get Friendly Trader</h1>
+          <p class="g-hero-line">Check earnings dates and plan when to sell your stocks. Start for free.</p>
+          <nav class="g-download" aria-label="Download Friendly Trader">
+            <a href="https://apps.apple.com/us/app/friendly-trader-learn-trading/id6802470823">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.1.6c.2 1.4-.5 3-1.4 4-1 1.1-2.3 1.8-3.7 1.7-.2-1.4.5-3 1.4-4C14.4 1.3 16 .6 17.1.6ZM21 8.4a5.3 5.3 0 0 0-2.6 4.5c0 2.5 1.6 4.1 3.2 4.8-.4 1.2-1 2.4-1.9 3.6-1 1.4-1.9 2.3-3.3 2.3-1.3 0-2.2-.9-3.9-.9s-2.5.9-3.9.9c-1.4 0-2.5-1.3-3.4-2.5C1.8 16.5 1.5 10.6 4.4 8c1.1-1 2.4-1.5 3.9-1.5 1.6 0 3 1 4 1 1 0 2.7-1.2 4.6-1.1 1.6 0 3.1.7 4.1 2Z"/></svg>
+              <span>iPhone<strong>App Store</strong></span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.thefriendlytrader.app">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#49c8ff" d="M3 1 14 12 3 23Z"/><path fill="#47df88" d="m3 1 14 7.8-3 3.2Z"/><path fill="#ff6173" d="M3 23 14 12l3 3.2Z"/><path fill="#ffce44" d="m17 8.8 4 2.2q1.5 1 0 2l-4 2.2-3-3.2Z"/></svg>
+              <span>Android<strong>Google Play</strong></span>
+            </a>
+          </nav>
         </div>
       </section>
 
@@ -98,8 +102,8 @@
           <li><button class="g-shot" data-open="assistant"><span class="g-shot-line">Ask Pip when<br />you're stuck.</span><span class="g-shot-phone"><img src="assets/home/pip.jpg" alt="Pip answering a question about the screen" width="1000" height="2172" loading="lazy" decoding="async" /></span></button></li>
         </ul>
         -->
-        <div class="g-updates">
-          <p class="g-update-title">Friendly Trader emails</p>
+        <details class="g-updates">
+          <summary class="g-update-title">Get email updates</summary>
           <div class="g-hero-acts">
             <form class="g-early" id="early-access" novalidate>
               <label class="g-early-label" for="early-email">Your email address</label>
@@ -109,7 +113,7 @@
             </form>
           </div>
           <p class="g-hero-soon" id="early-note" role="status" aria-live="polite">We'll email your links on launch day, plus news and offers now and then. Unsubscribe anytime.</p>
-        </div>
+        </details>
         <footer class="g-foot">
           <nav aria-label="More from Friendly Trader">
             <a href="/faq/">Help &amp; FAQ</a>
@@ -122,7 +126,7 @@
     </main>
     <noscript><p class="noscript">Enable JavaScript to subscribe to updates. All links on this page work without it.</p></noscript>
     <script src="assets/consent.js" defer></script>
-    <script src="assets/app-preview/page.js?v=20261211" defer></script>
+    <script src="assets/app-preview/page.js?v=20261212" defer></script>
     <script type="module" src="assets/early-access/form.mjs"></script>
     <script type="module" src="assets/app-preview/app.js"></script>
   </body>

@@ -26,16 +26,18 @@ test("optional updates are separate from joining and downloading", () => {
 });
 
 test("visitors can compare plans without choosing a tier or submitting an email", () => {
-  assert.ok(hero.includes('class="g-btn g-primary" href="' + plans + '"'));
-  assert.equal(hero.split(plans).length, 2);
+  assert.ok(live.includes('class="g-primary" href="' + plans + '"'));
+  assert.equal(live.split(plans).length, 2);
   assert.doesNotMatch(live, /whop\.com\/checkout|plan_|\$[0-9]/);
   assert.ok(live.includes('href="' + web + '">Open web app</a>'));
 });
 
-test("both verified store listings open from one native disclosure", () => {
+test("both verified store listings are visible without a menu or JavaScript", () => {
   assert.ok(APP_STORE.endsWith("/id6802470823"));
-  const menu = hero.split('<details class="g-download">')[1].split("</details>")[0];
-  assert.match(menu, /<summary [^>]*>Get the app/);
+  const menu = hero.match(/<nav class="g-download"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  assert.doesNotMatch(hero, /<details|hidden="hidden"/);
+  assert.match(menu, /iPhone<strong>App Store/);
+  assert.match(menu, /Android<strong>Google Play/);
   for (const address of [APP_STORE, google]) {
     assert.equal(live.split(address).length, 2);
     assert.ok(menu.includes('href="' + address + '"'));

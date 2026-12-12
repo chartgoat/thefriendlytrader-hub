@@ -1,11 +1,11 @@
 /* The public page: the garden, membership and app links, then optional email updates. It scrolls like any page. */
 @font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
-:root{--g-ink:#123527;--g-paint:#0A3F2C;--g-wall:#D8D4CA;--g-body:#3E4D42;--g-moon:#F4EFE6;
+:root{--g-ink:#123527;--g-paint:#0A3F2C;--g-wall:#D8D4CA;--g-body:#3E4D42;--g-moon:#F8F5ED;
   --g-sans:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--g-serif:"Young Serif",ui-serif,Georgia,"Times New Roman",serif;
   --g-gutter:max(clamp(20px,5vw,80px),env(safe-area-inset-left,0px))}
 /* The page color fills the bands Safari leaves around the page, so they read as more wall. */
-html,body{background:#CFC8BA}
+html,body{background:#F8F5ED}
 html{scroll-behavior:auto;scroll-padding-top:0}
 body{overflow-x:clip}
 .g-hero :focus-visible,.g-inside :focus-visible,.site-header :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
@@ -17,12 +17,8 @@ body{overflow-x:clip}
 .site-header .brand{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-family:var(--g-serif);font-weight:400;font-size:clamp(20px,1.8vw,30px);letter-spacing:-.015em;white-space:nowrap}
 .site-header .brand img{width:clamp(34px,2vw,42px);height:clamp(34px,2vw,42px);border-radius:26%}
 .g-bar-open{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:clamp(16px,.95vw,19px);font-weight:600;white-space:nowrap;text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1.5px!important}
-
 /* buttons */
 .g-btn{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(54px,3.4vw,76px);padding:0 clamp(26px,2.3vw,46px);border:0;border-radius:999px;font-family:var(--g-sans);font-size:clamp(17px,1.15vw,23px);font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s ease}
-.g-primary{background:var(--g-ink);color:#fff}.g-primary:hover{background:#0A2A1D}
-.g-plain{background:#fffffff2;color:var(--g-ink)}.g-plain:hover{background:#fff}
-/* Membership has the solid button. The outlined control opens both stores. */
 .g-line{background:#ffffff66;color:var(--g-ink);box-shadow:inset 0 0 0 2px var(--g-ink)}.g-line:hover{background:#ffffffcc}
 
 /* the working preview waits off stage */
@@ -34,35 +30,8 @@ body:not(.preview-open) .g-preview{display:none}
 .preview-next .button{background:var(--g-ink);border-color:var(--g-ink);color:#fff;font-family:var(--g-sans);font-weight:700}
 .preview-next .button:hover{background:#0A2A1D}
 
-/* The first screen: the garden film, framed so Pip stands just above the words. */
-/* Give the consent choice its own space so it never covers Open web app. */
-body:has(.g-ask:not([hidden])){--notice:60px}
-@media (max-width:610px){body:has(.g-ask:not([hidden])){--notice:111px}}
-.g-hero{--h:max(calc(100svh - 72px - var(--notice,0px)),490px);--h1:clamp(42px,min(5.25vw,10svh),94px);
-  --line-gap:clamp(10px,1.6svh,16px);--words:calc(var(--h1)*1.1 + clamp(168px,10vw + 48px,270px));
-  /* The film only has so much below Pip: on short screens it grows, so it still reaches the bottom with Pip above the words. */
-  --film:max(100vw,calc(var(--h)*1.4),calc(var(--words)/.335));--pip-y:calc(var(--h) - var(--words) - var(--film)*.088);
-  position:relative;min-height:var(--h);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#CFC2AE;color:var(--g-ink);font-family:var(--g-sans)}
-.g-hero-film{position:absolute;z-index:-2;width:var(--film);height:var(--film);left:clamp(calc(100vw - var(--film)),calc(50vw - var(--film)*.465),0px);top:clamp(calc(var(--h) - var(--film)),calc(var(--pip-y) - var(--film)*.577),0px)}
-.g-hero-film img,.g-hero-film video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
-/* The stone fades into the wall below, so the page runs on without a seam. */
-.g-hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:var(--wash,45%);background:linear-gradient(#D8D4CA00,var(--g-wall) 96%)}
-.g-hero-copy{padding:200px var(--g-gutter) max(clamp(32px,6svh,66px),env(safe-area-inset-bottom,0px));width:100%;display:flex;flex-direction:column;align-items:flex-start}
-.g-hero h1{margin:0;font-family:var(--g-serif);font-weight:400;font-size:var(--h1);line-height:1.04;letter-spacing:-.022em;color:var(--g-paint);text-wrap:balance}
-
-.g-hero-line{margin:var(--line-gap) 0 0;max-width:37em;text-wrap:balance;font-size:clamp(18px,1.5vw,26px);line-height:1.34;font-weight:600;letter-spacing:-.008em}
-
 .g-hero-acts{display:flex;flex-wrap:wrap;align-self:stretch;gap:12px;margin-top:clamp(14px,2.4svh,26px)}
 .g-hero-soon{margin:clamp(10px,1.4svh,16px) 0 0;font-size:clamp(14px,.95vw,18px);font-weight:600}
-/* Both platform links are ordinary links, even with scripts disabled. */
-.g-download{position:relative}
-.g-download summary{width:100%;gap:10px;list-style:none}
-.g-download summary::-webkit-details-marker{display:none}
-.g-download[open] svg{transform:rotate(180deg)}
-.g-download nav{position:absolute;bottom:calc(100% + 10px);right:0;width:min(244px,100vw - 44px);display:grid;margin:0;padding:6px;background:var(--g-moon);border-radius:16px;box-shadow:0 8px 36px #14261540}
-.g-download a{display:flex;justify-content:space-between;gap:6px;padding:16px 12px;color:var(--g-ink);text-decoration:none;font-size:16px;border-radius:10px}
-.g-download a:hover,.g-download a:focus-visible{background:#dde7d9}
-.g-hero .g-primary:focus-visible{outline-color:var(--g-ink)}
 .g-updates{margin:0 var(--g-gutter)}
 .g-update-title{font:400 clamp(24px,2.2vw,36px)/1.2 var(--g-serif);margin:0}
 .g-updates nav{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
@@ -79,98 +48,11 @@ body:has(.g-ask:not([hidden])){--notice:60px}
 .g-hero-soon{max-width:44em;line-height:1.4}
 .g-hero-soon[data-state=error]{font-weight:700;color:#7A1F12}
 .g-hero-soon[data-state=done]{font-family:var(--g-serif);font-weight:400;font-size:clamp(22px,2vw,40px);line-height:1.15;letter-spacing:-.015em;color:var(--g-paint)}
-
-/* The app's real screens, all at once. Each one opens that screen in the working preview. */
-.g-inside{position:relative;z-index:3;margin-top:-1px;padding:clamp(44px,8svh,96px) 0 max(28px,env(safe-area-inset-bottom,0px));background:linear-gradient(var(--g-wall),#D8D4CA00 12%,#D8D4CA00 74%,var(--g-wall)),var(--g-wall) url(../home/wall.jpg) top/cover no-repeat;color:var(--g-ink);font-family:var(--g-sans)}
-.g-inside h2{margin:0 var(--g-gutter) clamp(20px,4svh,44px);font-family:var(--g-serif);font-weight:400;font-size:clamp(34px,min(4.2vw,8.4svh),96px);line-height:1.04;letter-spacing:-.022em;color:var(--g-paint);text-align:center;text-wrap:balance}
-.g-shots{--shot-gap:clamp(20px,2.6vw,56px);--phone-w:min(calc((100vw - var(--g-gutter)*2 - var(--shot-gap)*3)/4),max(200px,calc((100svh - clamp(280px,36svh,420px))*.46)));display:flex;justify-content:center;gap:var(--shot-gap);margin:0;padding:0 var(--g-gutter);list-style:none}
-.g-shots>li{flex:none}
-.g-shot{display:flex;flex-direction:column;gap:clamp(10px,1.8svh,18px);width:var(--phone-w);padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.g-shot-line{display:block;min-height:2.5em;font-size:clamp(17px,1.5vw,30px);line-height:1.25;font-weight:600;letter-spacing:-.01em}
-.g-shot-phone{display:block;width:100%;aspect-ratio:1000/2172;padding:calc(var(--phone-w)*.027);border-radius:calc(var(--phone-w)*.158);background:#0D1210;box-shadow:0 40px 80px #3a2f1f59,0 12px 26px #3a2f1f33;transition:transform .2s ease,box-shadow .2s ease}
-.g-shot-phone img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:calc(var(--phone-w)*.132)}
-@media (hover:hover){.g-shot:hover .g-shot-phone{transform:translateY(-6px);box-shadow:0 52px 96px #3a2f1f66,0 14px 30px #3a2f1f33}.g-shot:hover .g-shot-line{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}}
-
-
-
-/* Phones and tall windows: Pip on top, the words below, two lines for the headline. */
-@media (max-width:800px),(max-aspect-ratio:1/1){
-  :root{--g-gutter:max(20px,env(safe-area-inset-left,0px))}
-  .g-hero::after{background:linear-gradient(#D8D4CA00,#D8D4CAe0 50%,var(--g-wall))}
-  .g-hero{--wash:43%;--h1:clamp(36px,min(12.4vw,7svh),82px);--words:calc(var(--h1)*2.2 + clamp(186px,8vw + 156px,232px));--film:max(100vw,calc(var(--h)*1.43),calc(var(--words)/.335))}
-  .g-hero-copy{padding-bottom:max(30px,env(safe-area-inset-bottom,0px))}
-  .g-hero .g-primary,.g-download{width:calc(50% - 4px)}
-  .g-hero .g-hero-acts{max-width:425px}
-  .g-hero-line{font-size:clamp(17px,2.6vw,26px)}
-  .g-hero-acts{flex-wrap:nowrap;align-self:stretch;gap:8px;margin-top:14px}
-  .g-early-email{flex:1 1 0;max-width:none;min-height:52px;padding:0 18px;font-size:17px}
-  .g-hero-acts .g-btn{flex:0 0 auto;min-height:52px;padding:0 16px;font-size:15px}
-  .g-hero-soon{margin-top:10px;font-size:14px}
-}
-/* Tablets held upright keep the buttons at their natural size. */
-@media (min-width:600px) and (max-width:800px),(min-width:600px) and (max-aspect-ratio:1/1){
-
-  .g-updates .g-hero-acts{flex-wrap:wrap;gap:12px}
-  .g-early-email{flex:1 1 280px;max-width:420px;min-height:58px;font-size:18px}
-  .g-hero-acts .g-btn{flex:0 0 auto;min-height:58px;padding:0 30px;font-size:18px}
-  .g-hero-soon{align-self:flex-start;font-size:15px}
-}
-/* The foot of the page: three links and the small print, on the wall. */
 .g-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:clamp(48px,9svh,104px) var(--g-gutter) 0;padding-top:18px;border-top:1px solid #12352733;font-family:var(--g-sans);color:var(--g-body)}
 .g-foot nav{display:flex;flex-wrap:wrap;gap:0 22px;margin:0}
 .g-foot nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--g-ink);text-decoration:none}
 .g-foot nav a:hover{text-decoration:underline;text-underline-offset:3px}
 .g-foot small{flex-basis:100%;font-size:13px;line-height:1.5}
-/* Four phones stop fitting: they become a row to swipe, with the next one showing at the edge. */
-@media (max-width:1080px){
-  .g-inside h2{text-align:left}
-  /* The row scrolls sideways, so it needs room inside it for the phones' shadows. */
-  .g-shots{--phone-w:min(66vw,320px,max(200px,calc((100svh - 250px)*.46)));justify-content:flex-start;padding-right:0;padding-bottom:76px;margin-bottom:-76px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--g-gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .g-shots::-webkit-scrollbar{display:none}
-  .g-shots>li{scroll-snap-align:start}
-  .g-shots>li:last-child{padding-right:var(--g-gutter)}
-  .g-shot-line{font-size:clamp(17px,2.2vw,22px)}
-  .g-shot-phone{box-shadow:0 24px 48px #3a2f1f59,0 8px 18px #3a2f1f33}
-}
-@media (max-width:800px){
-  .site-header .brand{font-size:18px;gap:8px}.site-header .brand img{width:30px;height:30px}
-  .g-bar-open{font-size:15px}
-}
-@media (max-width:360px){
-  .site-header{gap:6px;padding-inline:12px}
-  .site-header .brand{font-size:16px;gap:6px}
-  .g-bar-open{font-size:14px}
-  .g-early-email{padding:0 14px}
-  .g-hero-acts .g-btn{padding:0 10px;font-size:15px}
-}
-/* Leave room below Pip when the line above the actions wraps. */
-@media (max-width:370px){
-  .g-hero{--words:calc(var(--h1)*2.2 + 198px)}
-}
-@media (max-width:599px) and (max-height:660px){
-  .g-hero{--h:max(380px,calc(100svh - 72px - var(--notice,0px)));--h1:34px;--words:219px}
-  .g-hero-line{font-size:16px;max-width:22em}
-  .g-hero-copy{padding-block:158px 18px}
-  .g-hero-acts .g-btn{min-height:46px}
-}
-/* In landscape the original film sits alongside the words. */
-@media (min-width:600px) and (max-height:520px) and (orientation:landscape){
-  .g-hero{--h:max(244px,calc(100svh - 72px - var(--notice,0px)));--h1:clamp(30px,4vw,44px);align-items:center}
-  .g-hero::after{height:100%;background:linear-gradient(90deg,var(--g-wall) 0 52%,#d8d4ca00 64%)}
-  .g-hero-film{width:max(62vw,calc(var(--h)*1.5));height:auto;aspect-ratio:1;left:76%;top:50%;transform:translate(-46.5%,-57.7%)}
-  .g-hero-copy{padding:16px 0 16px 4vw;width:54%}
-  .g-hero-line{font-size:16px}
-  .g-hero-acts{gap:8px;margin-top:14px;flex-wrap:nowrap}
-  .g-hero .g-btn{min-height:46px;padding:0 12px;font-size:15px}
-  .g-hero .g-primary,.g-hero .g-download{width:calc(50% - 4px)}
-}
-/* Browsers from before small viewport units. */
-@supports not (height:1svh){
-  .g-hero{--h:100vh;--h1:5.8vw}
-  .g-shots{--phone-w:18vw}
-}
-@media (prefers-reduced-motion:reduce){.g-btn,.g-shot-phone{transition:none}.g-shot:hover .g-shot-phone{transform:none}}
-
 /* The ad choice: one quiet line across the top of the first screen. It scrolls away with it and goes once answered. */
 .g-ask{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;
   padding:max(8px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));
@@ -185,5 +67,61 @@ body:has(.g-ask:not([hidden])){--notice:60px}
 .g-ask :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .preview-open .g-ask{display:none}
 
-.g-invited nav{left:0;right:auto}
-.g-hero .g-invited summary{width:100%}
+/* The two store links stay visible without a script or a device guess. */
+.site-header .g-links{display:flex;align-items:center;gap:clamp(16px,2.5vw,44px);font-size:16px;font-weight:600}
+.g-primary{display:flex;align-items:center;min-height:44px;color:inherit;cursor:pointer;list-style:none}
+.g-primary:hover{text-decoration:underline;text-underline-offset:4px}
+.g-primary::-webkit-details-marker{display:none}
+.g-invited{position:relative}
+.g-invited summary::after{content:"⌄";margin-left:5px}
+.site-header .g-invited nav{position:absolute;right:0;top:100%;width:246px;display:grid;gap:0;padding:6px;background:white;border-radius:16px;box-shadow:0 8px 36px #14261540}
+.g-invited a{padding:14px 10px;border-radius:10px;color:inherit}
+.g-invited a:hover,.g-invited a:focus-visible{background:#dde7d9}
+.g-hero{display:grid;grid-template-columns:46% 54%;align-items:center;color:var(--g-ink);font-family:var(--g-sans);background:var(--g-moon)}
+.g-hero-copy{grid-area:1/1;padding:44px 2vw 54px var(--g-gutter)}
+.g-hero h1{font:400 clamp(60px,6.85vw,128px)/1.02 var(--g-serif);letter-spacing:-.038em;color:var(--g-paint);margin:0;text-wrap:balance}
+.g-hero-line{font:500 clamp(19px,1.62vw,30px)/1.42 var(--g-sans);letter-spacing:-.012em;color:var(--g-body);max-width:21em;margin:24px 0 34px;text-wrap:pretty}
+.g-download{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,18px);max-width:28em;font-size:clamp(16px,1.24vw,22px)}
+.g-download a{display:flex;align-items:center;justify-content:center;gap:.58em;background:var(--g-ink);color:white;border-radius:.85em;text-decoration:none;min-height:4.2em;transition:background .2s}
+.g-download a:hover{background:#176148}
+.g-download a:focus-visible{outline-color:var(--g-ink)}
+.g-download svg{width:1.8em;height:1.8em}
+.g-download span{display:grid;gap:.1em;font-size:.86em;font-weight:500;line-height:1.12}
+.g-download strong{font-size:1.43em;letter-spacing:-.02em}
+.g-hero-film{grid-area:1/2;position:relative;min-height:clamp(510px,78svh,62vw);align-self:stretch;overflow:hidden;isolation:isolate;container-type:size}
+.g-hero-film>img,.g-hero-film>video{position:absolute;width:100%;height:100%;object-fit:cover;object-position:62% 59%;inset:0}
+.g-hero-film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--g-moon),transparent 24%)}
+.g-device{position:absolute;width:min(31%,37cqh);min-width:150px;top:49%;left:76%;transform:translate(-50%,-50%) rotate(6deg);padding:5px;background:#161915;box-shadow:0 0 0 2px #b0afa5,0 0 0 3px #53524c,5px 10px 20px #22180c42,12px 26px 36px #211b1652;border-radius:16% / 7.5%}
+.g-device img{display:block;width:100%;height:auto;border-radius:14% / 6.5%}
+.g-device::after{content:"";position:absolute;top:2.2%;left:36%;width:28%;height:3.5%;background:#100f0e;border-radius:99px}
+.g-inside{font:500 16px/1.5 var(--g-sans);background:var(--g-moon);color:var(--g-ink);padding:24px 0 max(22px,env(safe-area-inset-bottom))}
+.g-update-title{cursor:pointer;font:600 16px/44px var(--g-sans);width:fit-content}
+.g-foot{margin-top:12px}
+@media(max-width:900px){
+  .g-hero{display:flex;flex-direction:column}
+  .g-hero-film{min-height:0;height:clamp(195px,39svh,60vw)}
+  .g-hero-film::after{background:linear-gradient(0deg,var(--g-moon),transparent 24%)}
+  .g-device{min-width:0;width:min(23vw,37cqh);left:76%;top:47%;padding:3px}
+  .g-hero-copy{text-align:center;padding:4px 16px 32px;width:100%}
+  .g-hero h1{font-size:clamp(38px,9vw,66px)}
+  .g-hero-line{margin:14px auto 22px;font-size:clamp(18px,3vw,22px);text-wrap:balance}
+  .g-download{margin:auto;text-align:left}
+  .g-download a{min-height:60px}
+}
+@media(max-width:570px){
+  .site-header{gap:6px;padding:8px 12px}
+  .site-header .brand{font-size:17px;gap:6px}
+  .site-header .brand img{width:28px;height:28px}
+  .site-header .g-links,.g-bar-open{font-size:14px;gap:12px}
+  .site-header .g-invited nav{right:-74px}
+  .g-download{font-size:clamp(13px,3.95vw,16px)}
+  .g-hero h1{font-size:clamp(30px,9.6vw,54px)}
+  .g-hero-acts{flex-wrap:nowrap;gap:6px}
+  .g-hero-acts .g-btn{padding:0 14px}
+}
+@media(max-width:380px){
+  .site-header .brand img{display:none}
+  .g-hero-line{font-size:16px;margin:10px auto 16px}
+  .site-header .brand{font-size:15px}
+  .site-header .g-links,.g-bar-open{font-size:13px;gap:8px}
+}

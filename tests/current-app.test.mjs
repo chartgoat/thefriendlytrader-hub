@@ -282,10 +282,9 @@ test("the home page stays plain: it says what the app is, offers two things, and
   const css = read("../assets/app-preview/page.css");
   const heroAt = home.indexOf('class="g-hero"');
   const hero = home.slice(heroAt, home.indexOf("</section>", heroAt));
-  assert.match(hero, /<h1[^>]*>The friendly trading&nbsp;app\.<\/h1>/);
-  // The device choices are inside the closed disclosure. Count only the initial actions.
-  const shown = hero.replace(/<!--[\s\S]*?-->/g, "").replace(/<details class="g-download">[\s\S]*?<\/details>/, "<summary>");
-  assert.equal((shown.match(/<(a|button|summary)\b/g) || []).length, 2, "plans and the store chooser");
+  assert.match(hero, /<h1[^>]*>Get Friendly Trader<\/h1>/);
+  assert.match(hero, /Check earnings dates/);
+  assert.equal((hero.match(/<(a|button|summary)\b/g) || []).length, 2, "one link for each platform");
   assert.doesNotMatch(css, /position:\s*(sticky|fixed)/, "nothing pinned to the screen");
   assert.doesNotMatch(js, /addEventListener\(\s*['"]scroll/, "nothing driven by scrolling");
 });
