@@ -282,8 +282,8 @@ test("the home page stays plain: it says what the app is, offers two things, and
   const css = read("../assets/app-preview/page.css");
   const heroAt = home.indexOf('class="g-hero"');
   const hero = home.slice(heroAt, home.indexOf("</section>", heroAt));
-  assert.match(hero, /<h1[^>]*>Get Friendly Trader<\/h1>/);
-  assert.match(hero, /Check earnings dates/);
+  assert.match(hero, /<h1[^>]*>Trading made <span>simple\./);
+  assert.match(hero, /plan your next trade/);
   assert.equal((hero.match(/<(a|button|summary)\b/g) || []).length, 2, "one link for each platform");
   assert.doesNotMatch(css, /position:\s*(sticky|fixed)/, "nothing pinned to the screen");
   assert.doesNotMatch(js, /addEventListener\(\s*['"]scroll/, "nothing driven by scrolling");

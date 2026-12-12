@@ -5,7 +5,7 @@
   let seen = true;
 
   function sync() {
-    if (still) return;
+    if (still || loop.ended) return;
     if (seen && !document.body.classList.contains('preview-open')) {
       if (!loop.getAttribute('src')) loop.src = 'assets/home/garden.mp4';
       loop.play().catch(() => {});
@@ -32,6 +32,10 @@ function handleMenu(stores) {
     if (event.relatedTarget && !stores.contains(event.relatedTarget)) stores.open = false;
   });
 }
+
+// A generic QR would lose the referral on a second device.
+const scan = document.querySelector(".g-scan");
+if (scan && !new URLSearchParams(location.search).has("ref")) scan.hidden = false;
 
 const download = document.querySelector(".g-download");
 
