@@ -1,9 +1,12 @@
 import { traders } from "./traders.mjs";
 import { COACH_ID, arrivalFrom, cardHTML, refreshCard } from "./coach-card.mjs";
+import { playLink } from "./play-link.mjs";
 const coach = new URL(location.href).searchParams.get("ref");
 if (traders.has(coach)) {
   document.querySelector("#inviter").textContent = traders.get(coach) + " invited you";
   document.querySelector("#signup").href = "/?ref=ct-app-" + encodeURIComponent(coach);
+  const play = document.querySelector("#play"); // an older cached copy of the page has no Play button
+  if (play) play.href = playLink(coach);
 }
 // A listed coach's invitation also shows their card, the same one as their page (/app/<coach-id>/, app/coaches.json).
 // Anyone else, or no one, keeps the invitation exactly as it was.

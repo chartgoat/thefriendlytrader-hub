@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { PLAY, playLink } from "../app/play-link.mjs";
 import {
   APP_STORE, AT, CLASS_ID, COACH_ID, arrivalFrom, bookingURL, cardHTML, classFrom, decideLive, listed, offers, summary,
 } from "../app/coach-card.mjs";
@@ -103,9 +104,10 @@ test("a class's start time rides along only with a real class", () => {
 // Runs a page script against a stand-in page: a card whose book link it may change, the address it was opened at, and
 // a network that answers coaches.json from the repository and nothing else (the live catalog stays unreachable).
 let run = 0;
-async function openPage(script, search, { inviter = null } = {}) {
+async function openPage(script, search, { inviter = null, play = true } = {}) {
   const book = { href: "https://app.thefriendlytrader.com/coaching/coach/tom" }, seen = { html: null, classes: [], went: null };
   const card = { hidden: false, dataset: { coach: "tom" }, querySelector: (sel) => (sel === ".cc-book" ? book : null) };
+  const playButton = play ? { href: PLAY } : null;
   const saved = { document: globalThis.document, location: globalThis.location, fetch: globalThis.fetch };
   globalThis.location = { href: "https://thefriendlytrader.com" + (inviter ? "/app/" : "/app/tom/") + search, search, replace: (u) => { seen.went = u; } };
   globalThis.fetch = async (url) => {
@@ -119,6 +121,7 @@ async function openPage(script, search, { inviter = null } = {}) {
       ".cc": inviter ? (seen.html ? card : null) : card,
       "#inviter": { textContent: "", insertAdjacentHTML: (_, html) => { seen.html = html; } },
       "#signup": { href: "/" },
+      "#play": playButton,
       main: { classList: { add: (c) => seen.classes.push(c) } },
     })[sel] ?? null,
   };
@@ -128,7 +131,7 @@ async function openPage(script, search, { inviter = null } = {}) {
   } finally {
     Object.assign(globalThis, saved);
   }
-  return { book: book.href, card: seen.html, went: seen.went, hidden: card.hidden };
+  return { book: book.href, card: seen.html, went: seen.went, hidden: card.hidden, play: playButton?.href };
 }
 
 test("a coach's page sends a class link, with its start time, to the website's booking", async () => {
@@ -152,6 +155,13 @@ test("the invitation link's card carries the class and its start time the same w
   assert.equal(href(await openPage("invite.mjs", `?ref=tom&class=${CLASS}`, { inviter: true })), `${base}?class=${CLASS}`);
   assert.equal(href(await openPage("invite.mjs", `?ref=tom&at=${AT_NOW}`, { inviter: true })), base);
   assert.equal((await openPage("invite.mjs", `?ref=nobody&class=${CLASS}&at=${AT_NOW}`, { inviter: true })).card, null);
+  // The Play button: a rostered trader's carries the tag, anyone else keeps the plain listing, and an older cached page
+  // with no Play button still gets the trader's card.
+  assert.equal((await openPage("invite.mjs", "?ref=ms-mary", { inviter: true })).play, playLink("ms-mary"));
+  assert.notEqual(playLink("ms-mary"), PLAY);
+  assert.equal((await openPage("invite.mjs", "?ref=nobody", { inviter: true })).play, PLAY);
+  assert.equal((await openPage("invite.mjs", "?ref=tom", { inviter: true, play: false })).play, undefined);
+  assert.ok((await openPage("invite.mjs", "?ref=tom", { inviter: true, play: false })).card, "card without a Play button");
 });
 
 test("the card escapes what the catalog says and links out absolutely", () => {
